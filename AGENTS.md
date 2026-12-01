@@ -11,9 +11,10 @@ mini-bun is a Docker image. It packages the official Bun musl release into Alpin
 - `scripts/bump-versions.sh` owns Bun and Alpine pins and the README size.
 - `README.MD` uses that uppercase extension on purpose. Pin scripts and `publish.yml` depend on that name.
 - `.cursor/skills/verify-mini-bun/` tells you how to drive the image.
-- `.github/workflows/ci.yml` builds on push and on PR, then runs the smoke test.
+- `.github/workflows/ci.yml` builds on push, on PR and on manual dispatch, then runs the smoke test and the shell tests.
 - `.github/actions/pick-runner/` is the shared composite action that picks GitHub-hosted or the self-hosted ARM64 build server from the Actions quota. Other repos reference it by SHA. Its README lists the token permissions.
 - `tests/pick-runner.test.sh` tests that action against a local fixture server. Needs bash, curl, jq and python3.
+- `tests/bump-versions.test.sh` tests `scripts/bump-versions.sh check` against a local server standing in for the GitHub release API and the Alpine index. Needs bash, curl and python3.
 - `.github/workflows/publish.yml` bumps pins weekly and pushes the image.
 
 ## Dockerfile
